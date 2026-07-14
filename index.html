@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Luxe Commerce - Handcrafted luxury porcelain, bone ink stationery, and brushed copper homeware. Indian premium DTC elegance.">
+  <title>Luxe Commerce | Premium Indian DTC Luxury</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN for sleek minimalist icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div id="app-shell">
+    
+    <!-- Sticky Luxury Header (Flipkart & Amazon inspired layouts) -->
+    <header>
+      <div class="header-container">
+        <!-- Logo -->
+        <a href="#home" class="logo" onclick="app.navigateTo('home')">
+          LUXE<span>.</span>
+        </a>
+
+        <!-- Amazon-style Delivery Pincode Locator -->
+        <div class="delivery-location-container" id="header-location-badge" onclick="app.openPincodeModal()" title="Choose delivery address pincode">
+          <i data-lucide="map-pin" class="delivery-location-icon"></i>
+          <div class="delivery-location-text">
+            <span class="loc-sub">Deliver to</span>
+            <span class="loc-main" id="header-pincode-display">Select Location</span>
+          </div>
+        </div>
+        
+        <!-- Search Bar (Amazon / Myntra inspired functionality) -->
+        <div class="search-container">
+          <input type="text" id="global-search" class="search-bar" placeholder="Search smartphones, fragrances, copper, porcelain..." onkeyup="app.handleSearch(event)">
+          <button class="search-icon-btn" onclick="app.triggerSearch()">
+            <i data-lucide="search"></i>
+          </button>
+        </div>
+        
+        <!-- Actions Panel -->
+        <div class="header-actions">
+          <button class="nav-action-btn" title="Search/Shop" onclick="app.navigateTo('shop')">
+            <i data-lucide="compass"></i>
+          </button>
+          
+          <button class="nav-action-btn" title="Wishlist" onclick="app.navigateTo('wishlist')">
+            <i data-lucide="heart"></i>
+            <span id="wishlist-badge" class="nav-badge" style="display: none;">0</span>
+          </button>
+          
+          <button class="nav-action-btn" title="Shopping Cart" onclick="app.navigateTo('cart')">
+            <i data-lucide="shopping-cart"></i>
+            <span id="cart-badge" class="nav-badge" style="display: none;">0</span>
+          </button>
+          
+          <button class="nav-action-btn" id="user-menu-btn" title="Account" onclick="app.handleAccountNav()">
+            <i data-lucide="user"></i>
+          </button>
+          
+          <button class="nav-action-btn" title="Settings" onclick="app.navigateTo('settings')">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Swapping Area -->
+    <main>
+      
+      <!-- 1. HOME VIEW -->
+      <section id="home-view" class="view-section active">
+        <!-- Auto-playing Carousel Banner (Amazon/Flipkart style) -->
+        <div class="hero-carousel" id="homepage-carousel">
+          <div class="carousel-slides">
+            
+            <!-- Slide 1 (Corporate Setting) -->
+            <div class="carousel-slide active" data-slide-index="0">
+              <div class="hero-content">
+                <span class="hero-tagline">Luxe Workspace 2026</span>
+                <h1 class="display-text">Corporate Elegance</h1>
+                <p class="hero-desc">Experience architectural workspace design tailored for creative studios and modern professionals.</p>
+                <div>
+                  <button class="btn btn-primary" onclick="app.navigateTo('shop')">Explore Office</button>
+                </div>
+              </div>
+              <div class="hero-image-wrapper" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=800');"></div>
+            </div>
+
+            <!-- Slide 2 (Porcelain & Furniture) -->
+            <div class="carousel-slide" data-slide-index="1">
+              <div class="hero-content">
+                <span class="hero-tagline">Porcelain &amp; Copper Homeware</span>
+                <h1 class="display-text">Fine Ceramics</h1>
+                <p class="hero-desc">Decorate your surfaces with hand-thrown kaolin clay vases and solid brushed copper table accents.</p>
+                <div>
+                  <button class="btn btn-primary" onclick="app.navigateTo('shop')">Explore Homeware</button>
+                </div>
+              </div>
+              <div class="hero-image-wrapper" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800');"></div>
+            </div>
+
+            <!-- Slide 3 (Mobiles & Gadgets) -->
+            <div class="carousel-slide" data-slide-index="2">
+              <div class="hero-content">
+                <span class="hero-tagline">Smartphones &amp; Wearables</span>
+                <h1 class="display-text">Next-Gen Gadgets</h1>
+                <p class="hero-desc">Explore flagship smartphones, noise-cancelling earbuds, and biometric smartwatches at optimal prices.</p>
+                <div>
+                  <button class="btn btn-primary" onclick="app.navigateTo('shop')">Explore Gadgets</button>
+                </div>
+              </div>
+              <div class="hero-image-wrapper" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800');"></div>
+            </div>
+
+            <!-- Slide 4 (Laptops & Hardware) -->
+            <div class="carousel-slide" data-slide-index="3">
+              <div class="hero-content">
+                <span class="hero-tagline">Branded Laptops</span>
+                <h1 class="display-text">Pro Workstations</h1>
+                <p class="hero-desc">Engineered for coding, designing, and gaming. Powered by Apple, Intel Core i7, and Snapdragon processors.</p>
+                <div>
+                  <button class="btn btn-primary" onclick="app.navigateTo('shop')">Explore Laptops</button>
+                </div>
+              </div>
+              <div class="hero-image-wrapper" style="background-image: url('https://images.unsplash.com/photo-1496181130204-755241544e35?w=800');"></div>
+            </div>
+
+          </div>
+
+          <!-- Slide indicators -->
+          <div class="carousel-indicators">
+            <span class="carousel-dot active" onclick="app.setCarouselSlide(0)"></span>
+            <span class="carousel-dot" onclick="app.setCarouselSlide(1)"></span>
+            <span class="carousel-dot" onclick="app.setCarouselSlide(2)"></span>
+            <span class="carousel-dot" onclick="app.setCarouselSlide(3)"></span>
+          </div>
+        </div>
+
+        <!-- Curated Categories Row (Dynamically populated from fetched API data) -->
+        <div class="section-header">
+          <h2 class="section-title">Curated Categories</h2>
+        </div>
+        <div class="categories-strip" id="dynamic-categories-row">
+          <!-- Dynamically populated via JS categories -->
+        </div>
+
+        <!-- Recommended / Trending Section -->
+        <div class="section-header">
+          <h2 class="section-title">Recommended For You</h2>
+          <a href="#shop" class="section-link" onclick="app.navigateTo('shop')">View Catalog <i data-lucide="chevron-right" style="vertical-align: sub; width:16px;"></i></a>
+        </div>
+        <div class="product-grid" id="recommended-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+
+      <!-- 2. SHOP VIEW -->
+      <section id="shop-view" class="view-section">
+        <div class="section-header">
+          <h2 class="section-title" id="shop-title">Curated Collection</h2>
+          <span id="shop-results-count" style="font-size: 0.9rem; color: var(--color-secondary);">6 items</span>
+        </div>
+        
+        <div class="shop-layout">
+          <!-- Sidebar Filters (Myntra/Amazon style) -->
+          <aside class="filter-sidebar">
+            <div class="filter-group">
+              <h3 class="filter-title">Category</h3>
+              <div class="filter-options" id="shop-category-filters">
+                <!-- Dynamically populated categories -->
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h3 class="filter-title">Price Range</h3>
+              <div class="filter-options">
+                <label class="filter-label">
+                  <input type="checkbox" name="price" value="0-1000" onchange="app.applyFilters()"> Under ₹1,000
+                </label>
+                <label class="filter-label">
+                  <input type="checkbox" name="price" value="1000-5000" onchange="app.applyFilters()"> ₹1,000 - ₹5,000
+                </label>
+                <label class="filter-label">
+                  <input type="checkbox" name="price" value="5000-20000" onchange="app.applyFilters()"> ₹5,000 - ₹20,000
+                </label>
+                <label class="filter-label">
+                  <input type="checkbox" name="price" value="20000+" onchange="app.applyFilters()"> ₹20,000 &amp; Above
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h3 class="filter-title">Sort By</h3>
+              <select id="sort-selector" class="form-control" style="font-size: 0.8rem; padding: 6px;" onchange="app.applyFilters()">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Product Grid -->
+          <div class="product-grid" id="shop-grid">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRODUCT DETAIL VIEW -->
+      <section id="product-view" class="view-section">
+        <div style="margin-bottom: var(--spacing-md);">
+          <a href="#shop" onclick="app.navigateTo('shop')" style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; display: inline-flex; align-items: center; gap: 4px;">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Back to Shop
+          </a>
+        </div>
+        <div class="product-detail-layout" id="product-detail-container">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+
+      <!-- 4. CART & CHECKOUT VIEW -->
+      <section id="cart-view" class="view-section">
+        <h2 class="section-title" style="margin-bottom: var(--spacing-lg);">Your Shopping Drawer</h2>
+        
+        <div id="cart-empty-message" style="display: none; text-align: center; padding: var(--spacing-xl) 0;">
+          <i data-lucide="shopping-bag" style="width: 48px; height: 48px; color: var(--color-secondary); margin-bottom: var(--spacing-md);"></i>
+          <h3>Your cart is empty</h3>
+          <p style="color: var(--color-secondary); margin-bottom: var(--spacing-md);">Explore our curated collection to find your next statement piece.</p>
+          <button class="btn btn-primary" onclick="app.navigateTo('shop')">Explore Shop</button>
+        </div>
+
+        <div class="cart-layout" id="cart-content-layout">
+          <!-- Cart Items list -->
+          <div class="cart-items-container" id="cart-items-list">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Checkout summary sidebar -->
+          <div class="summary-sidebar">
+            <h3 class="summary-title">Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Estimated Shipping</span>
+              <span id="summary-shipping">Free</span>
+            </div>
+            <div class="summary-row">
+              <span>Estimated Taxes (8%)</span>
+              <span id="summary-tax">₹0.00</span>
+            </div>
+            
+            <!-- Promo Code Box -->
+            <div class="promo-container">
+              <input type="text" id="promo-code" class="promo-input" placeholder="PROMO CODE">
+              <button class="btn btn-secondary" style="padding: 8px 16px;" onclick="app.applyPromo()">Apply</button>
+            </div>
+            <div id="promo-applied-text" style="font-size: 0.8rem; color: var(--color-tertiary); margin-bottom: var(--spacing-sm); display: none;"></div>
+
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="summary-total">₹0.00</span>
+            </div>
+
+            <!-- Secure checkout form container -->
+            <div class="checkout-section">
+              <h4 class="checkout-heading">Shipping Address</h4>
+              <form id="checkout-form" onsubmit="app.placeOrder(event)">
+                <div class="form-group">
+                  <label for="co-name">Full Name</label>
+                  <input type="text" id="co-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="co-address">Address</label>
+                  <input type="text" id="co-address" class="form-control" required>
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-sm);">
+                  <div>
+                    <label for="co-city">City</label>
+                    <input type="text" id="co-city" class="form-control" required>
+                  </div>
+                  <div>
+                    <label for="co-zip">Pincode (6-digit)</label>
+                    <input type="text" id="co-zip" class="form-control" pattern="[0-9]{6}" required>
+                  </div>
+                </div>
+
+                <h4 class="checkout-heading" style="margin-top: var(--spacing-md);">Payment Method</h4>
+                <div class="form-group">
+                  <label for="co-card">Credit Card / Debit Card Number</label>
+                  <input type="text" id="co-card" class="form-control" placeholder="•••• •••• •••• ••••" required>
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-sm);">
+                  <div>
+                    <label for="co-exp">Expiry</label>
+                    <input type="text" id="co-exp" class="form-control" placeholder="MM/YY" required>
+                  </div>
+                  <div>
+                    <label for="co-cvv">CVV</label>
+                    <input type="password" id="co-cvv" class="form-control" placeholder="•••" maxlength="4" required>
+                  </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">Place Your Order</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. WISHLIST VIEW -->
+      <section id="wishlist-view" class="view-section">
+        <h2 class="section-title" style="margin-bottom: var(--spacing-lg);">Your Wishlist</h2>
+        
+        <div id="wishlist-empty-message" style="display: none; text-align: center; padding: var(--spacing-xl) 0;">
+          <i data-lucide="heart" style="width: 48px; height: 48px; color: var(--color-secondary); margin-bottom: var(--spacing-md);"></i>
+          <h3>Your wishlist is empty</h3>
+          <p style="color: var(--color-secondary); margin-bottom: var(--spacing-md);">Save products you admire for later consideration.</p>
+          <button class="btn btn-primary" onclick="app.navigateTo('shop')">Explore Shop</button>
+        </div>
+
+        <div class="product-grid" id="wishlist-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </section>
+
+      <!-- 6. ACCOUNT & ORDERS VIEW -->
+      <section id="account-view" class="view-section">
+        <div class="account-layout">
+          <!-- Account Sidebar -->
+          <aside class="account-sidebar">
+            <div class="user-profile-card">
+              <div class="avatar-large" id="profile-avatar">A</div>
+              <h3 class="user-name-title" id="profile-name">Auth User</h3>
+              <p class="user-email-subtitle" id="profile-email">user@luxecommerce.com</p>
+              
+              <!-- SuperCoins (Flipkart rewards badge) -->
+              <div class="supercoins-container" id="profile-supercoins" title="Flipkart loyalty SuperCoins rewards balance">
+                <i data-lucide="coins"></i>
+                <span id="user-supercoins-val">0</span> SuperCoins
+              </div>
+            </div>
+            
+            <nav class="account-nav">
+              <a href="#account" class="account-nav-link active" id="tab-orders" onclick="app.setAccountTab('orders')">Order History</a>
+              <a href="#account" class="account-nav-link" id="tab-profile" onclick="app.setAccountTab('profile')">Profile details</a>
+              <a href="#account" class="account-nav-link" onclick="app.logout()">Logout</a>
+            </nav>
+          </aside>
+
+          <!-- Account Content Body -->
+          <div class="account-content">
+            <!-- Order History tab -->
+            <div id="account-orders-panel">
+              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">Your Orders</h2>
+              <div id="orders-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Profile Details tab -->
+            <div id="account-profile-panel" style="display: none;">
+              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">Profile Details</h2>
+              <div class="settings-section">
+                <form id="profile-details-form" onsubmit="app.updateProfile(event)">
+                  <div class="form-group">
+                    <label for="profile-name-input">Full Name</label>
+                    <input type="text" id="profile-name-input" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-email-input">Email Address</label>
+                    <input type="email" id="profile-email-input" class="form-control" readonly style="background-color: rgba(127,119,112,0.05);">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-phone-input">Phone Number</label>
+                    <input type="text" id="profile-phone-input" class="form-control" placeholder="Not set">
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="margin-top: var(--spacing-sm);">Save Changes</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SETTINGS & PRIVACY VIEW -->
+      <section id="settings-view" class="view-section">
+        <h2 class="section-title" style="margin-bottom: var(--spacing-lg);">Settings &amp; Privacy</h2>
+        
+        <div class="settings-section">
+          <h3>Default Shipping Address</h3>
+          <form id="default-address-form" onsubmit="app.saveDefaultAddress(event)">
+            <div class="form-group">
+              <label for="sett-name">Full Name</label>
+              <input type="text" id="sett-name" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="sett-address">Street Address</label>
+              <input type="text" id="sett-address" class="form-control">
+            </div>
+            <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--spacing-sm);">
+              <div>
+                <label for="sett-city">City</label>
+                <input type="text" id="sett-city" class="form-control">
+              </div>
+              <div>
+                <label for="sett-state">State / Province</label>
+                <input type="text" id="sett-state" class="form-control">
+              </div>
+              <div>
+                <label for="sett-zip">Pincode (6-digit)</label>
+                <input type="text" id="sett-zip" class="form-control" pattern="[0-9]{6}">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: var(--spacing-sm);">Save Default Address</button>
+          </form>
+        </div>
+
+        <div class="settings-section">
+          <h3>Preferences</h3>
+          <div class="form-group">
+            <label class="filter-label" style="font-size: 0.95rem; margin-top: 10px;">
+              <input type="checkbox" id="sett-promo-emails" onchange="app.savePreferences()"> Subscribe to weekly editorial journal and new arrivals notifications
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="filter-label" style="font-size: 0.95rem; margin-top: 10px;">
+              <input type="checkbox" id="sett-secure-checkout" onchange="app.savePreferences()"> Save payment options securely (simulate local encrypted storage)
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Privacy &amp; Data Security</h3>
+          <p style="font-size: 0.85rem; color: var(--color-secondary);">
+            Luxe Commerce respects your data privacy. In compliance with modern data regulations, all items added to your wishlists, shopping carts, addresses, and order histories are stored strictly client-side within your browser's local sandbox (local storage).
+          </p>
+          <button class="btn btn-secondary" onclick="app.clearAppData()">Clear All Local Site Data</button>
+        </div>
+      </section>
+
+      <!-- 8. LOGIN / SIGNUP VIEW -->
+      <section id="login-view" class="view-section">
+        <div class="auth-container">
+          <!-- Log In Panel -->
+          <div id="login-panel">
+            <div class="auth-header">
+              <h2>Sign In</h2>
+              <p>Welcome back to Luxe Commerce</p>
+            </div>
+            <form onsubmit="app.loginUser(event)">
+              <div class="form-group">
+                <label for="li-email">Email Address</label>
+                <input type="email" id="li-email" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="li-password">Password</label>
+                <input type="password" id="li-password" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-sm);">Sign In</button>
+            </form>
+            <div style="text-align: center; margin-top: var(--spacing-md);">
+              <span class="auth-toggle-link" onclick="app.toggleAuthPanel(true)">Create an account</span>
+            </div>
+          </div>
+
+          <!-- Sign Up Panel -->
+          <div id="signup-panel" style="display: none;">
+            <div class="auth-header">
+              <h2>Create Account</h2>
+              <p>Register to save addresses and track your orders</p>
+            </div>
+            <form onsubmit="app.registerUser(event)">
+              <div class="form-group">
+                <label for="su-name">Full Name</label>
+                <input type="text" id="su-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="su-email">Email Address</label>
+                <input type="email" id="su-email" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="su-password">Password</label>
+                <input type="password" id="su-password" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-sm);">Create Account</button>
+            </form>
+            <div style="text-align: center; margin-top: var(--spacing-md);">
+              <span class="auth-toggle-link" onclick="app.toggleAuthPanel(false)">Already have an account? Sign In</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Minimalist Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>LUXE.</h4>
+          <p style="font-size: 0.85rem; color: var(--color-secondary); line-height: 1.5;">Modern design, heirloom quality. Curated homeware, porcelain dining sets, and artisanal stationery.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Collection</h4>
+          <ul>
+            <li><a href="#shop" onclick="app.setCategoryFilter('Laptops &amp; Gadgets')">Laptops &amp; Gadgets</a></li>
+            <li><a href="#shop" onclick="app.setCategoryFilter('Uncle\'s Traditional')">Uncle's Traditional</a></li>
+            <li><a href="#shop" onclick="app.setCategoryFilter('Auntie\'s Traditional')">Auntie's Traditional</a></li>
+            <li><a href="#shop" onclick="app.setCategoryFilter('')">All Curated Goods</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#settings" onclick="app.navigateTo('settings')">Privacy &amp; Data</a></li>
+            <li><a href="#account" onclick="app.navigateTo('account')">Order Status</a></li>
+            <li><a href="#settings" onclick="app.navigateTo('settings')">Shipping &amp; Returns</a></li>
+            <li><a href="#home" onclick="app.showToast('Customer support is simulated.')">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Luxe Commerce Inc. All rights reserved.</span>
+        <span>Aesthetic Indian DTC Luxury Architecture</span>
+      </div>
+    </footer>
+    
+  </div>
+
+  <!-- Amazon-style Location Pincode Selector Modal Overlay -->
+  <div class="modal-overlay" id="pincode-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="margin-bottom:0;">Choose Delivery Location</h3>
+        <button class="modal-close-btn" onclick="app.closePincodeModal()">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--color-secondary); margin-bottom:12px;">
+        Enter a 6-digit Indian Pincode to view delivery dates and shipping availability.
+      </p>
+      <div class="form-group">
+        <label for="modal-pincode-input">Indian Pincode (e.g. 400001, 560001, 110001)</label>
+        <input type="text" id="modal-pincode-input" class="form-control" placeholder="Enter 6-digit Pincode" maxlength="6">
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="app.savePincodeFromModal()">Apply Location</button>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
